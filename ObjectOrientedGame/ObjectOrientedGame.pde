@@ -6,16 +6,26 @@ boolean down = false;
 boolean right = false;
 
 void setup(){
-  size(800,800);
+  size(400,400);
   player = new Player(200,200);
 }
 
 void draw(){
   background(55);
   
+  moveCam(player.pos.x, player.pos.y);
+  
   player.update();
   player.display();
   
+  //popMatrix at the end of draw to revert the translation of the moveCam function that happens near the start of draw
+  popMatrix();
+}
+
+void moveCam(float x_, float y_){
+  pushMatrix();
+  // translate the entire world so that the player is always at the center of the screen
+  translate(x_-(width/2), y_-(height/2));
 }
 
 void keyPressed(){
