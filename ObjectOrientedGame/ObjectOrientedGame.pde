@@ -1,6 +1,6 @@
 Player player;
 
-Platform[] platforms = new Platform[10];
+Platform[] platforms = new Platform[1];
 
 boolean up = false;
 boolean left = false;
@@ -35,7 +35,7 @@ void moveCam(float x_, float y_){
   // translate the entire world so that the player is always at the center of the screen
   translate(200-x_,200-y_);
   // the initial pos of the player is 200 200, but the origin/anchor point of the sketch is at 0 0
-  // the camera is technically being translated in the opposite direction of the player's movement
+  // side note: feels very weird to subtract player pos as it makes my brain think im making the camera move the opposite direction of the player, but in reality it makes them move the same direction
   
 }
 
