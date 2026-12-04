@@ -11,7 +11,7 @@ class Platform{
   }
   
   void display(){
-    fill(225);
+    fill(225,225,225,55);
     stroke(225,0,0);
     strokeWeight(2);
     rect(pos.x,pos.y,dim.x,dim.y);

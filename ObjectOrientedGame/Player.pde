@@ -4,7 +4,8 @@ class Player{
   PVector vel;
   PVector acc;
   
-  float maxAcc = 0.8;
+  float maxAcc = 2;
+  float accRate = 0.3;
   float AccDecay = 0.75;
   float velDecay = 0.95;
   
@@ -25,16 +26,16 @@ class Player{
   void update(){
     
     if(up == true){
-      acc.y -= 0.1;
+      acc.y -= accRate;
     }
     if(left == true){
-      acc.x -= 0.1;
+      acc.x -= accRate;
     }
     if(down == true){
-      acc.y += 0.1;
+      acc.y += accRate;
     }
     if(right == true){
-      acc.x += 0.1;
+      acc.x += accRate;
     }
     acc.x = constrain(acc.x,-maxAcc,maxAcc);
     acc.y = constrain(acc.y,-maxAcc,maxAcc);

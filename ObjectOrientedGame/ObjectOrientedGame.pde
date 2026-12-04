@@ -8,7 +8,7 @@ boolean down = false;
 boolean right = false;
 
 void setup(){
-  size(400,400);
+  size(800,800);
   player = new Player(350,1600);
   createPlatforms();
 }
@@ -22,7 +22,7 @@ void draw(){
   moveCam(player.pos.x, player.pos.y);
   
   // all display functions for objects in the world go after move cam so that they follow the camera motion
-  for(int i = 0; i < 8; i ++){
+  for(int i = 0; i < 15; i ++){
     platforms[i].display();
   }
   player.display();
@@ -37,7 +37,7 @@ void moveCam(float x_, float y_){
   
   pushMatrix();
   // translate the entire world so that the player is always at the center of the screen
-  translate(200-x_,200-y_);
+  translate((width/2)-x_,(height/2)-y_);
   // the initial pos of the player is 200 200, but the origin/anchor point of the sketch is at 0 0
   // side note: feels very weird to subtract player pos as it makes my brain think im making the camera move the opposite direction of the player, but in reality it makes them move the same direction
   
@@ -46,14 +46,35 @@ void moveCam(float x_, float y_){
 void createPlatforms(){
   // this function creates the objects that containt the parameters of all the platform bounding boxes in the level
   
+  // platforms for area 1
+  // start platform
   platforms[0] = new Platform(250,1500,200,200);
+  // U turn section
   platforms[1] = new Platform(275,1200,150,300);
   platforms[2] = new Platform(250,1050,400,150);
   platforms[3] = new Platform(650,1050,100,350);
+  // four square bridge
   platforms[4] = new Platform(650,1400,200,200);
   platforms[5] = new Platform(850,1500,200,200);
   platforms[6] = new Platform(1050,1400,200,200);
   platforms[7] = new Platform(1250,1500,200,200);
+  // thin shortcut
+  platforms[8] = new Platform(750,1100,500,50);
+  // path to area 2
+  platforms[9] = new Platform(1450,1200,150,550);
+  
+  // platforms for area 2
+  // big ring
+  platforms[10] = new Platform(1250,1100,550,100);// bottom
+  platforms[11] = new Platform(1250,750,100,350);// left
+  platforms[12] = new Platform(1250,650,550,100);// top
+  platforms[13] = new Platform(1700,750,100,350);// right
+  // thin shortcut 2
+  platforms[14] = new Platform(1500,750,50,350);
+  
+  // platforms for area 3
+  
+  
 }
 
 void keyPressed(){
