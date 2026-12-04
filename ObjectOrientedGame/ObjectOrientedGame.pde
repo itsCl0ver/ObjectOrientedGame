@@ -13,14 +13,12 @@ void setup(){
 void draw(){
   background(55);
   
+  player.update();
+  
   moveCam(player.pos.x, player.pos.y);
   
-  player.update();
   player.display();
   
-  noStroke();
-  fill(255,0,0);
-  ellipse(200,200,10,10);
   noFill();
   stroke(255,0,0);
   strokeWeight(10);
@@ -28,6 +26,10 @@ void draw(){
   
   //popMatrix at the end of draw to revert the translation of the moveCam function that happens near the start of draw
   popMatrix();
+  
+  noStroke();
+  fill(255,0,0);
+  ellipse(200,200,10,10);
 }
 
 void moveCam(float x_, float y_){
