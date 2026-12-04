@@ -9,4 +9,9 @@ class Platform{
     // two vectors, one for platform position and one for the width and height of that plaform
     
   }
+  
+  void display(){
+    fill(225);
+    rect(pos.x,pos.y,dim.x,dim.y);
+  }
 }

@@ -13,7 +13,7 @@ class Player{
   
   void display(){
     noStroke();
-    fill(225);
+    fill(225,0,0);
     ellipse(pos.x, pos.y, 20, 20);
     
   }

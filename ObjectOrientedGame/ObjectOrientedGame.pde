@@ -9,7 +9,8 @@ boolean right = false;
 
 void setup(){
   size(400,400);
-  player = new Player(200,200);
+  player = new Player(350,1600);
+  platforms[0] = new Platform(250,1500,200,200);
 }
 
 void draw(){
@@ -21,6 +22,9 @@ void draw(){
   moveCam(player.pos.x, player.pos.y);
   
   // all display functions for objects in the world go after move cam so that they follow the camera motion
+  
+  platforms[0].display();
+  
   player.display();
   
   //popMatrix at the end of draw to revert the translation of the moveCam function that happens near the start of draw
