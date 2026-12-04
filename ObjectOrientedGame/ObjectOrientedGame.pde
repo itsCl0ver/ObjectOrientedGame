@@ -1,5 +1,7 @@
 Player player;
 
+ArrayList<Follower> spirits = new ArrayList<Follower>();
+
 Platform[] platforms = new Platform[21];
 
 boolean up = false;
@@ -9,8 +11,11 @@ boolean right = false;
 
 void setup(){
   size(400,400);
-  player = new Player(350,1600);
+  player = new Player(350,1550);
   createPlatforms();
+  for(int i = 0; i < 1; i ++){
+    spirits.add(new Follower(350,1600));
+  }
 }
 
 void draw(){
@@ -26,6 +31,12 @@ void draw(){
     platforms[i].display();
   }
   player.display();
+  
+  for(int i = 0; i < spirits.size(); i ++){
+    Follower s = spirits.get(i);
+    s.display();
+    s.update();
+  }
   
   //popMatrix at the end of draw to revert the translation of the moveCam function that happens near the start of draw
   popMatrix();
