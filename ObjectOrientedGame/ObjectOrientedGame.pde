@@ -18,6 +18,14 @@ void draw(){
   player.update();
   player.display();
   
+  noStroke();
+  fill(255,0,0);
+  ellipse(200,200,10,10);
+  noFill();
+  stroke(255,0,0);
+  strokeWeight(10);
+  rect(0,0,width,height);
+  
   //popMatrix at the end of draw to revert the translation of the moveCam function that happens near the start of draw
   popMatrix();
 }
@@ -25,7 +33,7 @@ void draw(){
 void moveCam(float x_, float y_){
   pushMatrix();
   // translate the entire world so that the player is always at the center of the screen
-  translate(x_-(width/2), y_-(height/2));
+  translate(200-x_,200-y_);
 }
 
 void keyPressed(){
