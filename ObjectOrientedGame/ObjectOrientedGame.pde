@@ -49,15 +49,26 @@ boolean haveIFallen(float x_, float y_, float coyote){
   // coyote is an extra value added to the detection to make the check more forgiving if the object happens to only be a little off so that the game feels more fair
   // the coyote variable named after the mechanic of "coyote time" used in many platformers. technically not an accurate name but it gets the idea across
   
+  boolean onAPlatform = false;// temporary variable used in the for loop
+  
   for(int i = 0; i < platforms.length; i ++){
+    // this if statement checks if the object is on a platform
+    // if the object is on at least one platform, the onAPlatform variable will be true after the for loop is done
     if(x_ > platforms[i].pos.x-coyote 
     && x_ < platforms[i].pos.x+platforms[i].dim.x+coyote 
     && y_ > platforms[i].pos.y-coyote 
     && y_ < platforms[i].pos.y+platforms[i].dim.y+coyote){
-      return true;
+      onAPlatform = true;
     }
   }
-  return false;
+  // after the for loop checks if the object is on a platform, we return true of false based on the result
+  if(onAPlatform){
+    return false;
+  }
+  else{
+    return true;
+  }
+  
 }
 
 void createPlatforms(){

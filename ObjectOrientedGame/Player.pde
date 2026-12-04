@@ -9,8 +9,6 @@ class Player{
   float AccDecay = 0.75;
   float velDecay = 0.95;
   
-  boolean deadTest = false; // TESTING VARIABLE PLEASE REMOVE
-  
   Player(float x_, float y_){
     pos = new PVector(x_, y_);
     vel = new PVector();
@@ -21,9 +19,6 @@ class Player{
   void display(){
     noStroke();
     fill(225,0,0);
-    if(deadTest == true){
-      fill(0,0,225);
-    }
     ellipse(pos.x, pos.y, 20, 20);
     
   }
@@ -50,8 +45,9 @@ class Player{
     vel.add(acc);
     pos.add(vel);
     
-    if(haveIFallen(pos.x,pos.y,5)){
-      deadTest = true; // TESTING VARIABLE PLEASE REMOVE
+    if(haveIFallen(pos.x,pos.y,10)){
+      pos.x = 350;
+      pos.y = 1600;
     }
     
   }
