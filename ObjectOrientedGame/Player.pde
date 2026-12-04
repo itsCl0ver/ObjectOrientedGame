@@ -4,6 +4,10 @@ class Player{
   PVector vel;
   PVector acc;
   
+  float maxAcc = 0.8;
+  float AccDecay = 0.75;
+  float velDecay = 0.95;
+  
   Player(float x_, float y_){
     pos = new PVector(x_, y_);
     vel = new PVector();
@@ -32,10 +36,10 @@ class Player{
     if(right == true){
       acc.x += 0.1;
     }
-    acc.x = constrain(acc.x,-0.2,0.2);
-    acc.y = constrain(acc.y,-0.2,0.2);
-    acc.mult(0.75);
-    vel.mult(0.95);
+    acc.x = constrain(acc.x,-maxAcc,maxAcc);
+    acc.y = constrain(acc.y,-maxAcc,maxAcc);
+    acc.mult(AccDecay);
+    vel.mult(velDecay);
     
     vel.add(acc);
     pos.add(vel);
