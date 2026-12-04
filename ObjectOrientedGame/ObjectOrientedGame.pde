@@ -22,7 +22,7 @@ void draw(){
   moveCam(player.pos.x, player.pos.y);
   
   // all display functions for objects in the world go after move cam so that they follow the camera motion
-  for(int i = 0; i < 15; i ++){
+  for(int i = 0; i < platforms.length; i ++){
     platforms[i].display();
   }
   player.display();
@@ -73,7 +73,14 @@ void createPlatforms(){
   platforms[14] = new Platform(1500,750,50,350);
   
   // platforms for area 3
-  
+  platforms[15] = new Platform(1450,500,150,150);
+  // 4 square bridge #2 the epic sequel, but this time a little thinner :o
+  platforms[16] = new Platform(1400,400,200,100);
+  platforms[17] = new Platform(1200,350,200,100);
+  platforms[18] = new Platform(1000,400,200,100);
+  platforms[19] = new Platform(800,350,200,100);
+  // end platform
+  platforms[20] = new Platform(600,300,200,200);
   
 }
 
