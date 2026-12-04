@@ -1,5 +1,7 @@
 Player player;
 
+Platform[] platforms = new Platform[10];
+
 boolean up = false;
 boolean left = false;
 boolean down = false;
@@ -14,28 +16,27 @@ void draw(){
   background(55);
   
   player.update();
+  // always update player position before moving the camera to prevent camera lag
   
   moveCam(player.pos.x, player.pos.y);
   
+  // all display functions for objects in the world go after move cam so that they follow the camera motion
   player.display();
-  
-  noFill();
-  stroke(255,0,0);
-  strokeWeight(10);
-  rect(0,0,width,height);
   
   //popMatrix at the end of draw to revert the translation of the moveCam function that happens near the start of draw
   popMatrix();
   
-  noStroke();
-  fill(255,0,0);
-  ellipse(200,200,10,10);
 }
 
 void moveCam(float x_, float y_){
+  // this function makes the "camera" move to a position set with the parameters x_ and y_
+  
   pushMatrix();
   // translate the entire world so that the player is always at the center of the screen
   translate(200-x_,200-y_);
+  // the initial pos of the player is 200 200, but the origin/anchor point of the sketch is at 0 0
+  // the camera is technically being translated in the opposite direction of the player's movement
+  
 }
 
 void keyPressed(){

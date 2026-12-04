@@ -1,0 +1,12 @@
+class Platform{
+  
+  PVector pos;
+  PVector dim;
+  
+  Platform(float x_, float y_, float wid_, float hei_){
+    pos = new PVector(x_,y_);
+    dim = new PVector(wid_,hei_);
+    // two vectors, one for platform position and one for the width and height of that plaform
+    
+  }
+}
