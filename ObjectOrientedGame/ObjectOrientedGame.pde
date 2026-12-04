@@ -8,7 +8,7 @@ boolean down = false;
 boolean right = false;
 
 void setup(){
-  size(800,800);
+  size(400,400);
   player = new Player(350,1600);
   createPlatforms();
 }
@@ -41,6 +41,23 @@ void moveCam(float x_, float y_){
   // the initial pos of the player is 200 200, but the origin/anchor point of the sketch is at 0 0
   // side note: feels very weird to subtract player pos as it makes my brain think im making the camera move the opposite direction of the player, but in reality it makes them move the same direction
   
+}
+
+boolean haveIFallen(float x_, float y_, float coyote){
+  // x_ is the x pos of the object being checked
+  // y_ is the y pos of the object being checked
+  // coyote is an extra value added to the detection to make the check more forgiving if the object happens to only be a little off so that the game feels more fair
+  // the coyote variable named after the mechanic of "coyote time" used in many platformers. technically not an accurate name but it gets the idea across
+  
+  for(int i = 0; i < platforms.length; i ++){
+    if(x_ > platforms[i].pos.x-coyote 
+    && x_ < platforms[i].pos.x+platforms[i].dim.x+coyote 
+    && y_ > platforms[i].pos.y-coyote 
+    && y_ < platforms[i].pos.y+platforms[i].dim.y+coyote){
+      return true;
+    }
+  }
+  return false;
 }
 
 void createPlatforms(){
