@@ -4,6 +4,8 @@ ArrayList<Follower> spirits = new ArrayList<Follower>();
 
 Platform[] platforms = new Platform[21];
 
+Enemy[] enemies = new Enemy[14];
+
 boolean up = false;
 boolean left = false;
 boolean down = false;
@@ -13,12 +15,13 @@ boolean right = false;
 boolean testingMode = false;
 
 void setup(){
-  size(400,400);
+  size(800,800);
   player = new Player(350,1550);
   createPlatforms();
   for(int i = 0; i < 5; i ++){
     spirits.add(new Follower(350+random(-15,15),1600+random(-15,15)));
   }
+  createEnemies();
 }
 
 void draw(){
@@ -30,8 +33,14 @@ void draw(){
   moveCam(player.pos.x, player.pos.y);
   
   // all display functions for objects in the world go after move cam so that they follow the camera motion
+  // display all the platforms
   for(int i = 0; i < platforms.length; i ++){
     platforms[i].display();
+  }
+  // display all the enemies
+  for(int i = 0; i < enemies.length; i ++){
+    enemies[i].display();
+    enemies[i].update();
   }
   player.display();
   
@@ -137,8 +146,37 @@ boolean haveIFallen(float x_, float y_, float coyote){
   
 }
 
+void createEnemies(){
+  // this functions creates all of the enemy objects in the level
+  
+  // area 1 enemies
+  // first enemy
+  enemies[0] = new Enemy(500,1125,false,0,0,0,0,new PVector(0,0));
+  // four square bridge enemies
+  enemies[1] = new Enemy(750,1500,false,0,0,0,0,new PVector(0,0));
+  enemies[2] = new Enemy(950,1600,false,0,0,0,0,new PVector(0,0));
+  enemies[3] = new Enemy(1150,1500,false,0,0,0,0,new PVector(0,0));
+  enemies[4] = new Enemy(1350,1600,false,0,0,0,0,new PVector(0,0));
+  // bridge first moving enemy
+  enemies[5] = new Enemy(1525,1325,true,1425,1325,1625,1325, new PVector(3,0));
+  enemies[6] = new Enemy(1525,1425,true,1425,1425,1625,1425, new PVector(-3,0));
+  
+  // area 2 enemies
+  enemies[7] = new Enemy(1275,1175,false,0,0,0,0,new PVector(0,0));
+  enemies[8] = new Enemy(1775,1175,false,0,0,0,0,new PVector(0,0));
+  enemies[9] = new Enemy(1275,675,false,0,0,0,0,new PVector(0,0));
+  enemies[10] = new Enemy(1775,675,false,0,0,0,0,new PVector(0,0));
+  
+  // area 3 enemies
+  enemies[11] = new Enemy(1300,400,true,1300,500,1300,300, new PVector(0,-3));
+  enemies[12] = new Enemy(1100,450,true,1100,550,1100,350, new PVector(0,3));
+  enemies[13] = new Enemy(900,400,true,900,500,900,300, new PVector(0,-3));
+  
+  
+}
+
 void createPlatforms(){
-  // this function creates the objects that containt the parameters of all the platform bounding boxes in the level
+  // this function creates the objects that contain the parameters of all the platform bounding boxes in the level
   
   // platforms for area 1
   // start platform

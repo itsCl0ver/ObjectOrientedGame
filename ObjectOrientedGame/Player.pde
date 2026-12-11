@@ -37,7 +37,7 @@ class Player{
   
   void display(){
     noStroke();
-    fill(225,0,0);
+    fill(0,225,0);
     ellipse(pos.x, pos.y, 20, 20);
     
   }
@@ -67,7 +67,6 @@ class Player{
     // update position
     vel.add(acc);
     pos.add(vel);
-    
     // if the player isnt on the map, the game is lost
     if(haveIFallen(pos.x,pos.y,10) && testingMode == false){
       restart();
