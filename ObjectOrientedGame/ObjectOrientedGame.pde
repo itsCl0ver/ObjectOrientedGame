@@ -1,6 +1,7 @@
 Player player;
 
 ArrayList<Follower> spirits = new ArrayList<Follower>();
+int initialSpirits = 10;
 
 Platform[] platforms = new Platform[21];
 
@@ -15,10 +16,10 @@ boolean right = false;
 boolean testingMode = false;
 
 void setup(){
-  size(800,800);
+  size(400,400);
   player = new Player(350,1550);
   createPlatforms();
-  for(int i = 0; i < 5; i ++){
+  for(int i = 0; i < initialSpirits; i ++){
     spirits.add(new Follower(350+random(-15,15),1600+random(-15,15)));
   }
   createEnemies();
@@ -74,9 +75,28 @@ void draw(){
         }
       }
     }
+    // collision push back for when a spirit is too close to the player
+    if(dist(s.pos.x, s.pos.y, player.pos.x, player.pos.y) < 10){
+      // declaring a push force pvector
+      PVector push = new PVector();
+      // make the pvector point away from the player
+      push.x = s.pos.x-player.pos.x;
+      push.y = s.pos.y-player.pos.y;
+      // set the magnitude of the push force
+      push.setMag(0.75*s.maxAcc);
+      // apply the push force to the spirit
+      s.vel.add(push);
+    }
     // when a spirit falls off the map, remove it
     if(haveIFallen(s.pos.x,s.pos.y,5) == true && testingMode == false){
       spirits.remove(i);
+    }
+    // check this spirit with all enemies
+    for(int j = 0; j < enemies.length; j ++){
+      if(dist(s.pos.x,s.pos.y,enemies[j].pos.x,enemies[j].pos.y) < 20){
+        // if touching an enemy, the spirit is destroyed
+        spirits.remove(i);
+      }
     }
     
   }
@@ -99,12 +119,10 @@ void restart(){
   for(int i = spirits.size()-1; i > -1; i--){
     spirits.remove(i);
   }
-  println("after removing", spirits.size());
-  // create 5 new spirits
-  for(int i = 0; i < 5; i ++){
+  // create a new set of spirits
+  for(int i = 0; i < initialSpirits; i ++){
     spirits.add(new Follower(350+random(-15,15),1600+random(-15,15)));
   }
-  println("total",spirits.size());
 }
 
 void moveCam(float x_, float y_){
