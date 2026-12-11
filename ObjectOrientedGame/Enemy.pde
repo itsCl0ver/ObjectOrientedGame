@@ -37,7 +37,7 @@ class Enemy{
     if(move){
       pos.add(vel);
       // check if the enemy has passed a destination point
-      if(pos.x < destA.x || pos.x > destB.x || pos.y < destA.y || pos.y > destA.y){
+      if(pos.x < destA.x || pos.x > destB.x || pos.y < destB.y || pos.y > destA.y){
         // make it turn around when reaching a destination
         vel.mult(-1);
       }

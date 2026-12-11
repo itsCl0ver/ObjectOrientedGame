@@ -2,7 +2,7 @@ Player player;
 
 Platform[] platforms = new Platform[21];
 
-Enemy[] enemies = new Enemy[12];
+Enemy[] enemies = new Enemy[14];
 
 boolean up = false;
 boolean left = false;
@@ -30,7 +30,7 @@ void draw(){
     platforms[i].display();
   }
   // display all the enemies
-  for(int i = 0; i < 9; i ++){
+  for(int i = 0; i < enemies.length; i ++){
     enemies[i].display();
     enemies[i].update();
   }
@@ -92,13 +92,20 @@ void createEnemies(){
   enemies[3] = new Enemy(1150,1500,false,0,0,0,0,new PVector(0,0));
   enemies[4] = new Enemy(1350,1600,false,0,0,0,0,new PVector(0,0));
   // bridge first moving enemy
-  enemies[5] = new Enemy(1550,1350,true,1400,1350,1650,1350, new PVector(2,0));
+  enemies[5] = new Enemy(1525,1325,true,1425,1325,1625,1325, new PVector(3,0));
+  enemies[6] = new Enemy(1525,1425,true,1425,1425,1625,1425, new PVector(-3,0));
   
   // area 2 enemies
-  enemies[5] = new Enemy(1275,1175,false,0,0,0,0,new PVector(0,0));
-  enemies[6] = new Enemy(1775,1175,false,0,0,0,0,new PVector(0,0));
-  enemies[7] = new Enemy(1275,675,false,0,0,0,0,new PVector(0,0));
-  enemies[8] = new Enemy(1775,675,false,0,0,0,0,new PVector(0,0));
+  enemies[7] = new Enemy(1275,1175,false,0,0,0,0,new PVector(0,0));
+  enemies[8] = new Enemy(1775,1175,false,0,0,0,0,new PVector(0,0));
+  enemies[9] = new Enemy(1275,675,false,0,0,0,0,new PVector(0,0));
+  enemies[10] = new Enemy(1775,675,false,0,0,0,0,new PVector(0,0));
+  
+  // area 3 enemies
+  enemies[11] = new Enemy(1300,400,true,1300,500,1300,300, new PVector(0,-3));
+  enemies[12] = new Enemy(1100,450,true,1100,550,1100,350, new PVector(0,3));
+  enemies[13] = new Enemy(900,400,true,900,500,900,300, new PVector(0,-3));
+  
   
 }
 
