@@ -1,3 +1,7 @@
+// pimage variables for all the elements
+PImage bg;
+PImage spi;
+
 Player player;
 
 ArrayList<Follower> spirits = new ArrayList<Follower>();
@@ -23,6 +27,11 @@ void setup(){
     spirits.add(new Follower(350+random(-15,15),1600+random(-15,15)));
   }
   createEnemies();
+  
+  // loading in all the pimages
+  bg = loadImage("swirlyBG.png");
+  spi = loadImage("spiritSprite.png");
+  
 }
 
 void draw(){
@@ -34,6 +43,8 @@ void draw(){
   moveCam(player.pos.x, player.pos.y);
   
   // all display functions for objects in the world go after move cam so that they follow the camera motion
+  // display the background
+  image(bg,0,0);
   // display all the platforms
   for(int i = 0; i < platforms.length; i ++){
     platforms[i].display();
@@ -57,7 +68,7 @@ void draw(){
       if(j != i){
         Follower b = spirits.get(j);
         // check if the two spirits are too close
-        if(dist(s.pos.x, s.pos.y, b.pos.x, b.pos.y) < 5){
+        if(dist(s.pos.x, s.pos.y, b.pos.x, b.pos.y) < 10){
           // if they are too close, make them get gently pushed away from each other
           // declare a pvector that represents the push force
           PVector push = new PVector();
@@ -65,7 +76,7 @@ void draw(){
           push.x = b.pos.x-s.pos.x;
           push.y = b.pos.y-s.pos.y;
           // set the magnitude of the pushing force so that its strong enough to move them away from each other but weak enough to not overshoot
-          push.setMag(1.5*s.maxAcc);
+          push.setMag(s.maxAcc);
           // apply the push force to spirit b
           b.vel.add(push);
           // reverse the push force
@@ -76,14 +87,14 @@ void draw(){
       }
     }
     // collision push back for when a spirit is too close to the player
-    if(dist(s.pos.x, s.pos.y, player.pos.x, player.pos.y) < 10){
+    if(dist(s.pos.x, s.pos.y, player.pos.x, player.pos.y) < 15){
       // declaring a push force pvector
       PVector push = new PVector();
       // make the pvector point away from the player
       push.x = s.pos.x-player.pos.x;
       push.y = s.pos.y-player.pos.y;
       // set the magnitude of the push force
-      push.setMag(0.75*s.maxAcc);
+      push.setMag(s.maxAcc);
       // apply the push force to the spirit
       s.vel.add(push);
     }

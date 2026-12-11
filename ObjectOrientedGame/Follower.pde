@@ -17,8 +17,7 @@ class Follower{
   }
   
   void display(){
-    fill(0,0,225);
-    ellipse(pos.x,pos.y,10,10);
+    image(spi,pos.x-10,pos.y-8,20,20);
   }
   
   void update(PVector target){
