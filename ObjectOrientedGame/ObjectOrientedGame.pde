@@ -2,6 +2,7 @@
 PImage bg;
 PImage spi;
 PImage guide;
+PImage rock;
 
 Player player;
 
@@ -21,7 +22,7 @@ boolean right = false;
 boolean testingMode = false;
 
 void setup(){
-  size(600,600);
+  size(400,400);
   player = new Player(350,1550);
   createPlatforms();
   for(int i = 0; i < initialSpirits; i ++){
@@ -33,6 +34,7 @@ void setup(){
   bg = loadImage("swirlyBG.png");
   spi = loadImage("spiritSprite.png");
   guide = loadImage("spiritGuide.png");
+  rock = loadImage("rock.png");
   
 }
 
@@ -191,6 +193,9 @@ boolean haveIFallen(float x_, float y_, float coyote){
     return true;
   }
   
+}
+
+void drawPlatforms(){
 }
 
 void createEnemies(){

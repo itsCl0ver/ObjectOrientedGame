@@ -24,12 +24,12 @@ class Enemy{
   }
   
   void display(){
-    fill(225,0,0);
-    noStroke();
+    image(rock,pos.x-15,pos.y-15);
     if(move){
-      stroke(255);
+      fill(225,0,0,55);
+      noStroke();
+      ellipse(pos.x,pos.y,30,30);
     }
-    ellipse(pos.x,pos.y,30,30);
   }
   
   void update(){
