@@ -60,7 +60,7 @@ class Player{
     
     // if the player isnt on the map, the game is lost
     if(haveIFallen(pos.x,pos.y,10)){
-      lose();
+      restart();
     }
   }
   

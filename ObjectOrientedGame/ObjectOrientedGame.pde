@@ -34,8 +34,45 @@ void draw(){
   
   for(int i = 0; i < spirits.size(); i ++){
     Follower s = spirits.get(i);
+    // display and move the spirit
     s.display();
     s.update(player.pos);
+    
+    // for loop to check if the spirit is too close to another spirit
+    for(int j = 0; j < spirits.size(); j ++){
+      // if spirit i is the same as spirit j, dont do the check
+      if(j != i){
+        Follower b = spirits.get(j);
+        // check if the two spirits are too close
+        if(dist(s.pos.x, s.pos.y, b.pos.x, b.pos.y) < 15){
+          // if they are too close, make them get gently pushed away from each other
+          // declare a pvector that represents the push force
+          PVector push = new PVector();
+          // make the push pvector point from spirit s to spirit b
+          push.x = b.pos.x-s.pos.x;
+          push.y = b.pos.y-s.pos.y;
+          // set the magnitude of the pushing force so that its strong enough to move them away from each other but weak enough to not overshoot
+          push.setMag(2*s.maxAcc);
+          // apply the push force to spirit b
+          b.acc.add(push);
+          // reverse the push force
+          push.mult(-1);
+          // apply the reversed push force to spirit s
+          s.acc.add(push);
+        }
+      }
+    }
+    // when a spirit falls off the map, remove it
+    if(haveIFallen(s.pos.x,s.pos.y,10)){
+      spirits.remove(i);
+    }
+    
+  }
+  
+  // check if at least one spirit is alive
+  if(spirits.size() < 1){
+    // if there are no more spirits, the player loses
+    restart();
   }
   
   //popMatrix at the end of draw to revert the translation of the moveCam function that happens near the start of draw
@@ -43,7 +80,7 @@ void draw(){
   
 }
 
-void lose(){
+void restart(){
   // reset the player's states
   player.reset();
   // remove all current spirits

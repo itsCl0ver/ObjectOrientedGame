@@ -31,7 +31,7 @@ class Follower{
     // set acceleration to the rate gotten from the earlier function
     acc.setMag(accRate);
     
-    // make acceleration get closer to 0 over time
+    // make acceleration deacy over time
     acc.mult(accDecay);
     // when the follower is very close to their target, they rapidly slow down
     if(dist(pos.x,pos.y,target.x,target.y) < 50){
