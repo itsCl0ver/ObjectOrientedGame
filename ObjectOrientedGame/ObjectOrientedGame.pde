@@ -35,7 +35,7 @@ void draw(){
   for(int i = 0; i < spirits.size(); i ++){
     Follower s = spirits.get(i);
     s.display();
-    s.update();
+    s.update(player.pos);
   }
   
   //popMatrix at the end of draw to revert the translation of the moveCam function that happens near the start of draw
