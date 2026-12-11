@@ -4,8 +4,8 @@ class Player{
   PVector vel;
   PVector acc;
   
-  float maxAcc = 0.2;
-  float accRate = 0.1;
+  float maxAcc = 0.5;
+  float accRate = 0.2;
   float AccDecay = 0.75;
   float velDecay = 0.95;
   
@@ -18,7 +18,7 @@ class Player{
   
   void display(){
     noStroke();
-    fill(225,0,0);
+    fill(0,225,0);
     ellipse(pos.x, pos.y, 20, 20);
     
   }
@@ -44,11 +44,12 @@ class Player{
     
     vel.add(acc);
     pos.add(vel);
-    
+    /*
     if(haveIFallen(pos.x,pos.y,10)){
       pos.x = 350;
       pos.y = 1600;
     }
+    */
     
   }
   

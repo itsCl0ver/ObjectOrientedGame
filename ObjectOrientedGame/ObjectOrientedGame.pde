@@ -2,15 +2,18 @@ Player player;
 
 Platform[] platforms = new Platform[21];
 
+Enemy[] enemies = new Enemy[12];
+
 boolean up = false;
 boolean left = false;
 boolean down = false;
 boolean right = false;
 
 void setup(){
-  size(400,400);
+  size(800,800);
   player = new Player(350,1600);
   createPlatforms();
+  createEnemies();
 }
 
 void draw(){
@@ -22,8 +25,14 @@ void draw(){
   moveCam(player.pos.x, player.pos.y);
   
   // all display functions for objects in the world go after move cam so that they follow the camera motion
+  // display all the platforms
   for(int i = 0; i < platforms.length; i ++){
     platforms[i].display();
+  }
+  // display all the enemies
+  for(int i = 0; i < 6; i ++){
+    enemies[i].display();
+    enemies[i].update();
   }
   player.display();
   
@@ -71,8 +80,24 @@ boolean haveIFallen(float x_, float y_, float coyote){
   
 }
 
+void createEnemies(){
+  // this functions creates all of the enemy objects in the level
+  
+  // area 1 enemies
+  // first enemy
+  enemies[0] = new Enemy(500,1125,false,0,0,0,0,new PVector(0,0));
+  // four square bridge enemies
+  enemies[1] = new Enemy(750,1500,false,0,0,0,0,new PVector(0,0));
+  enemies[2] = new Enemy(950,1600,false,0,0,0,0,new PVector(0,0));
+  enemies[3] = new Enemy(1150,1500,false,0,0,0,0,new PVector(0,0));
+  enemies[4] = new Enemy(1350,1600,false,0,0,0,0,new PVector(0,0));
+  // bridge first moving enemy
+  enemies[5] = new Enemy(1550,1350,true,1400,1350,1650,1350, new PVector(2,0));
+  
+}
+
 void createPlatforms(){
-  // this function creates the objects that containt the parameters of all the platform bounding boxes in the level
+  // this function creates the objects that contain the parameters of all the platform bounding boxes in the level
   
   // platforms for area 1
   // start platform
