@@ -36,9 +36,7 @@ class Player{
   }
   
   void display(){
-    noStroke();
-    fill(0,225,0);
-    ellipse(pos.x, pos.y, 20, 20);
+    image(guide,pos.x-10,pos.y-10);
     
   }
   

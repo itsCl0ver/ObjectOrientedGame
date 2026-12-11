@@ -1,6 +1,7 @@
 // pimage variables for all the elements
 PImage bg;
 PImage spi;
+PImage guide;
 
 Player player;
 
@@ -20,7 +21,7 @@ boolean right = false;
 boolean testingMode = false;
 
 void setup(){
-  size(400,400);
+  size(600,600);
   player = new Player(350,1550);
   createPlatforms();
   for(int i = 0; i < initialSpirits; i ++){
@@ -31,6 +32,7 @@ void setup(){
   // loading in all the pimages
   bg = loadImage("swirlyBG.png");
   spi = loadImage("spiritSprite.png");
+  guide = loadImage("spiritGuide.png");
   
 }
 
