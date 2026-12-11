@@ -43,6 +43,10 @@ void draw(){
   
 }
 
+void lose(){
+  player.reset();
+}
+
 void moveCam(float x_, float y_){
   // this function makes the "camera" move to a position set with the parameters x_ and y_
   
