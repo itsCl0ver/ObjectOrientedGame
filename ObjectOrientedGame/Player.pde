@@ -4,8 +4,9 @@ class Player{
   PVector vel;
   PVector acc;
   
-  float startX;
-  float startY;
+  PVector startPos;
+  PVector startVel;
+  PVector startAcc;
   
   float maxAcc = 0.2;
   float accRate = 0.1;
@@ -13,14 +14,15 @@ class Player{
   float velDecay = 0.95;
   
   Player(float x_, float y_){
-    pos = new PVector(x_, y_);
-    vel = new PVector();
-    acc = new PVector();
+    // save the player's initial states as pvectors so their values can be reset later
+    startPos = new PVector(x_, y_);
+    startVel = new PVector(0,0);
+    startAcc = new PVector(0,0);
     
-    // save the player's initial position as variables so their position can be reset later
-    startX = x_;
-    startY = y_;
-    
+    // initialize the player's states
+    pos = new PVector(startPos.x,startPos.y);
+    vel = new PVector(startVel.x,startVel.y);
+    acc = new PVector(startAcc.x,startAcc.y);
   }
   
   void display(){
@@ -64,9 +66,9 @@ class Player{
   
   void reset(){
     // function that resets the player to their initial state
-    pos = new PVector(startX,startY);
-    vel = new PVector();
-    acc = new PVector();
+    pos = new PVector(startPos.x,startPos.y);
+    vel = new PVector(startVel.x,startVel.y);
+    acc = new PVector(startAcc.x,startAcc.y);
     
   }
   

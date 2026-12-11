@@ -44,7 +44,18 @@ void draw(){
 }
 
 void lose(){
+  // reset the player's states
   player.reset();
+  // remove all current spirits
+  for(int i = spirits.size()-1; i > -1; i--){
+    spirits.remove(i);
+  }
+  println("after removing", spirits.size());
+  // create 5 new spirits
+  for(int i = 0; i < 5; i ++){
+    spirits.add(new Follower(350+random(-15,15),1600+random(-15,15)));
+  }
+  println("total",spirits.size());
 }
 
 void moveCam(float x_, float y_){
@@ -127,6 +138,7 @@ void createPlatforms(){
   
 }
 
+// key press variables that are used to detect if a key is currently held down
 void keyPressed(){
   if(key == 'w'){
     up = true;

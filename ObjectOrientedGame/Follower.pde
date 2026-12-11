@@ -10,7 +10,7 @@ class Follower{
   float velDecay = 0.95;
   
   Follower(float x_, float y_){
-    pos = new PVector(x_,y_);
+    pos = new PVector(x_, y_);
     vel = new PVector();
     acc = new PVector();
     
