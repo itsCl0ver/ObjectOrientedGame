@@ -25,6 +25,10 @@ class Enemy{
   
   void display(){
     fill(225,0,0);
+    noStroke();
+    if(move){
+      stroke(255);
+    }
     ellipse(pos.x,pos.y,30,30);
   }
   
