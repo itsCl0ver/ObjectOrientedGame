@@ -10,7 +10,7 @@ boolean down = false;
 boolean right = false;
 
 // boolean variable to essentially activate a debug mode where the player can fly around really fast and the followers can't die
-boolean testingMode = true;
+boolean testingMode = false;
 
 void setup(){
   size(400,400);
