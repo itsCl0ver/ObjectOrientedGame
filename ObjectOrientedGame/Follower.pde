@@ -34,7 +34,7 @@ class Follower{
     // make acceleration deacy over time
     acc.mult(accDecay);
     // when the follower is very close to their target, they rapidly slow down
-    if(dist(pos.x,pos.y,target.x,target.y) < 50){
+    if(dist(pos.x,pos.y,target.x,target.y) < 30){
       acc.setMag(0);
     }
     // make velocity decay over time
