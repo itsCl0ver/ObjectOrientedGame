@@ -9,6 +9,9 @@ boolean left = false;
 boolean down = false;
 boolean right = false;
 
+// boolean variable to essentially activate a debug mode where the player can fly around really fast and the followers can't die
+boolean testingMode = true;
+
 void setup(){
   size(400,400);
   player = new Player(350,1550);
@@ -63,7 +66,7 @@ void draw(){
       }
     }
     // when a spirit falls off the map, remove it
-    if(haveIFallen(s.pos.x,s.pos.y,5)){
+    if(haveIFallen(s.pos.x,s.pos.y,5) == true && testingMode == false){
       spirits.remove(i);
     }
     
@@ -150,7 +153,7 @@ void createPlatforms(){
   platforms[6] = new Platform(1050,1400,200,200);
   platforms[7] = new Platform(1250,1500,200,200);
   // thin shortcut
-  platforms[8] = new Platform(750,1100,500,50);
+  platforms[8] = new Platform(750,1100,500,40);
   // path to area 2
   platforms[9] = new Platform(1450,1200,150,550);
   
@@ -161,15 +164,15 @@ void createPlatforms(){
   platforms[12] = new Platform(1250,650,550,100);// top
   platforms[13] = new Platform(1700,750,100,350);// right
   // thin shortcut 2
-  platforms[14] = new Platform(1500,750,50,350);
+  platforms[14] = new Platform(1505,750,40,350);
   
   // platforms for area 3
-  platforms[15] = new Platform(1450,500,150,150);
+  platforms[15] = new Platform(1450,445,150,205);
   // 4 square bridge #2 the epic sequel, but this time a little thinner :o
-  platforms[16] = new Platform(1400,400,200,100);
-  platforms[17] = new Platform(1200,350,200,100);
-  platforms[18] = new Platform(1000,400,200,100);
-  platforms[19] = new Platform(800,350,200,100);
+  platforms[16] = new Platform(1400,375,200,70);
+  platforms[17] = new Platform(1200,345,200,70);
+  platforms[18] = new Platform(1000,375,200,70);
+  platforms[19] = new Platform(800,345,200,70);
   // end platform
   platforms[20] = new Platform(600,300,200,200);
   

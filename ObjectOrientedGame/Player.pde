@@ -8,10 +8,10 @@ class Player{
   PVector startVel;
   PVector startAcc;
   
-  float maxAcc = 0.2;
-  float accRate = 0.1;
-  float accDecay = 0.75;
-  float velDecay = 0.95;
+  float maxAcc;
+  float accRate;
+  float accDecay;
+  float velDecay;
   
   Player(float x_, float y_){
     // save the player's initial states as pvectors so their values can be reset later
@@ -23,6 +23,16 @@ class Player{
     pos = new PVector(startPos.x,startPos.y);
     vel = new PVector(startVel.x,startVel.y);
     acc = new PVector(startAcc.x,startAcc.y);
+    
+    // set the player's max stats
+    maxAcc = 0.2;
+    accRate = 0.1;
+    accDecay = 0.75;
+    velDecay = 0.95;
+    if(testingMode == true){
+      maxAcc = 0.5;
+      accRate = 0.2;
+    }
   }
   
   void display(){
@@ -59,7 +69,7 @@ class Player{
     pos.add(vel);
     
     // if the player isnt on the map, the game is lost
-    if(haveIFallen(pos.x,pos.y,10)){
+    if(haveIFallen(pos.x,pos.y,10) && testingMode == false){
       restart();
     }
   }
