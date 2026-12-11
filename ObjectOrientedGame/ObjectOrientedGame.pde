@@ -4,6 +4,7 @@ PImage spi;
 PImage guide;
 PImage rock;
 PImage plat;
+PImage exit;
 
 Player player;
 
@@ -22,6 +23,8 @@ boolean right = false;
 boolean end = true;
 float endTime = 0;
 boolean win = false;
+// variable that says if the start screen should be shown
+boolean start = true;
 
 // boolean variable to essentially activate a debug mode where the player can fly around really fast and the followers can't die
 boolean testingMode = false;
@@ -41,6 +44,7 @@ void setup(){
   guide = loadImage("spiritGuide.png");
   rock = loadImage("rock.png");
   plat = loadImage("platform.png");
+  exit = loadImage("winZone.png");
   
 }
 
@@ -59,6 +63,8 @@ void draw(){
   image(bg,0,0);
   // display all the platforms
   drawPlatforms();
+  // display the win platform 600,300,200,200
+  image(exit,668,384,64,32);
   // display all the enemies
   for(int i = 0; i < enemies.length; i ++){
     enemies[i].display();
@@ -135,6 +141,11 @@ void draw(){
         s.vel.add(bounce);
       }
     }
+    // check if a spirit has reached the goal
+    if(dist(s.pos.x,s.pos.y,700,400) < 40){
+      win = true;
+      end = true;
+    }
     
   }
   
@@ -150,13 +161,24 @@ void draw(){
   // timer so that when the game ends, theres a slight delay before you can retry to prevent instantly resetting
   endTime = millis();
   }
-  if(end && !win){
-    // draw the lose screen
-    background(105,25,25);
-  }
-  if(end && win){
-    // draw the lose screen
-    background(25,105,25);
+  if(end){
+    if(!win){
+      // draw the lose screen
+      background(105,25,25);
+      image(rock,100,100,200,200);
+    }
+    else{
+      // draw the win screen
+      background(55,105,25);
+      image(spi,100,100,200,200);
+    }
+    if(start){
+      background(55);
+      image(guide,100,100,200,200);
+    }
+    textSize(30);
+    fill(255);
+    text("Press any Key to Play",75,350);
   }
 }
 
@@ -307,6 +329,10 @@ void keyPressed(){
   else if(millis() > endTime+500){
     end = false;
     restart();
+    if(start){
+      start = false;
+    }
+    win = false;
   }
 }
 void keyReleased(){
