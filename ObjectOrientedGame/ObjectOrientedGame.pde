@@ -44,7 +44,7 @@ void draw(){
       if(j != i){
         Follower b = spirits.get(j);
         // check if the two spirits are too close
-        if(dist(s.pos.x, s.pos.y, b.pos.x, b.pos.y) < 15){
+        if(dist(s.pos.x, s.pos.y, b.pos.x, b.pos.y) < 5){
           // if they are too close, make them get gently pushed away from each other
           // declare a pvector that represents the push force
           PVector push = new PVector();
@@ -52,18 +52,18 @@ void draw(){
           push.x = b.pos.x-s.pos.x;
           push.y = b.pos.y-s.pos.y;
           // set the magnitude of the pushing force so that its strong enough to move them away from each other but weak enough to not overshoot
-          push.setMag(2*s.maxAcc);
+          push.setMag(1.5*s.maxAcc);
           // apply the push force to spirit b
-          b.acc.add(push);
+          b.vel.add(push);
           // reverse the push force
           push.mult(-1);
           // apply the reversed push force to spirit s
-          s.acc.add(push);
+          s.vel.add(push);
         }
       }
     }
     // when a spirit falls off the map, remove it
-    if(haveIFallen(s.pos.x,s.pos.y,10)){
+    if(haveIFallen(s.pos.x,s.pos.y,5)){
       spirits.remove(i);
     }
     
