@@ -67,7 +67,7 @@ class Player{
     pos.add(vel);
     // if the player isnt on the map, the game is lost
     if(haveIFallen(pos.x,pos.y,10) && testingMode == false){
-      restart();
+      end = true;
     }
   }
   

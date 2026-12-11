@@ -19,7 +19,9 @@ boolean left = false;
 boolean down = false;
 boolean right = false;
 
-boolean end;
+boolean end = true;
+float endTime = 0;
+boolean win = false;
 
 // boolean variable to essentially activate a debug mode where the player can fly around really fast and the followers can't die
 boolean testingMode = false;
@@ -45,6 +47,8 @@ void setup(){
 void draw(){
   background(55);
   
+  // only run the game if end is not true
+  if(!end){
   player.update();
   // always update player position before moving the camera to prevent camera lag
   
@@ -137,12 +141,23 @@ void draw(){
   // check if at least one spirit is alive
   if(spirits.size() < 1){
     // if there are no more spirits, the player loses
-    restart();
+    end = true;
   }
   
   //popMatrix at the end of draw to revert the translation of the moveCam function that happens near the start of draw
   popMatrix();
   
+  // timer so that when the game ends, theres a slight delay before you can retry to prevent instantly resetting
+  endTime = millis();
+  }
+  if(end && !win){
+    // draw the lose screen
+    background(105,25,25);
+  }
+  if(end && win){
+    // draw the lose screen
+    background(25,105,25);
+  }
 }
 
 void restart(){
@@ -275,30 +290,38 @@ void createPlatforms(){
 
 // key press variables that are used to detect if a key is currently held down
 void keyPressed(){
-  if(key == 'w'){
-    up = true;
+  if(!end){
+    if(key == 'w'){
+      up = true;
+    }
+    if(key == 'a'){
+      left = true;
+    }
+    if(key == 's'){
+      down = true;
+    }
+    if(key == 'd'){
+      right = true;
+    }
   }
-  if(key == 'a'){
-    left = true;
-  }
-  if(key == 's'){
-    down = true;
-  }
-  if(key == 'd'){
-    right = true;
+  else if(millis() > endTime+500){
+    end = false;
+    restart();
   }
 }
 void keyReleased(){
-  if(key == 'w'){
-    up = false;
-  }
-  if(key == 'a'){
-    left = false;
-  }
-  if(key == 's'){
-    down = false;
-  }
-  if(key == 'd'){
-    right = false;
+  if(!end){
+    if(key == 'w'){
+      up = false;
+    }
+    if(key == 'a'){
+      left = false;
+    }
+    if(key == 's'){
+      down = false;
+    }
+    if(key == 'd'){
+      right = false;
+    }
   }
 }
