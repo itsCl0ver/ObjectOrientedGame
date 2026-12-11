@@ -56,6 +56,18 @@ void draw(){
   }
   player.display();
   
+  // make the player bounce off of enemies
+  for(int i = 0; i < enemies.length; i ++){
+    if(dist(player.pos.x,player.pos.y,enemies[i].pos.x,enemies[i].pos.y) < 25){
+      // if touching an enemy, the player is knocked away
+      PVector bounce = new PVector();
+      bounce.x = player.pos.x-enemies[i].pos.x;
+      bounce.y = player.pos.y-enemies[i].pos.y;
+      bounce.setMag(1.5);
+      player.vel.add(bounce);
+    }
+  }
+  
   for(int i = 0; i < spirits.size(); i ++){
     Follower s = spirits.get(i);
     // display and move the spirit
@@ -105,8 +117,12 @@ void draw(){
     // check this spirit with all enemies
     for(int j = 0; j < enemies.length; j ++){
       if(dist(s.pos.x,s.pos.y,enemies[j].pos.x,enemies[j].pos.y) < 20){
-        // if touching an enemy, the spirit is destroyed
-        spirits.remove(i);
+        // if touching an enemy, the spirit is knocked away
+        PVector bounce = new PVector();
+        bounce.x = s.pos.x-enemies[j].pos.x;
+        bounce.y = s.pos.y-enemies[j].pos.y;
+        bounce.setMag(1.5);
+        s.vel.add(bounce);
       }
     }
     
