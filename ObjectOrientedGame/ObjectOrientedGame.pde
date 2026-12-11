@@ -30,7 +30,7 @@ void draw(){
     platforms[i].display();
   }
   // display all the enemies
-  for(int i = 0; i < 6; i ++){
+  for(int i = 0; i < 9; i ++){
     enemies[i].display();
     enemies[i].update();
   }
@@ -93,6 +93,12 @@ void createEnemies(){
   enemies[4] = new Enemy(1350,1600,false,0,0,0,0,new PVector(0,0));
   // bridge first moving enemy
   enemies[5] = new Enemy(1550,1350,true,1400,1350,1650,1350, new PVector(2,0));
+  
+  // area 2 enemies
+  enemies[5] = new Enemy(1275,1175,false,0,0,0,0,new PVector(0,0));
+  enemies[6] = new Enemy(1775,1175,false,0,0,0,0,new PVector(0,0));
+  enemies[7] = new Enemy(1275,675,false,0,0,0,0,new PVector(0,0));
+  enemies[8] = new Enemy(1775,675,false,0,0,0,0,new PVector(0,0));
   
 }
 

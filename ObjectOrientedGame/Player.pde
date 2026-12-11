@@ -4,7 +4,7 @@ class Player{
   PVector vel;
   PVector acc;
   
-  float maxAcc = 0.5;
+  float maxAcc = 0.8;
   float accRate = 0.2;
   float AccDecay = 0.75;
   float velDecay = 0.95;
