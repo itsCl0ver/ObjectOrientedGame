@@ -3,6 +3,7 @@ PImage bg;
 PImage spi;
 PImage guide;
 PImage rock;
+PImage plat;
 
 Player player;
 
@@ -17,6 +18,8 @@ boolean up = false;
 boolean left = false;
 boolean down = false;
 boolean right = false;
+
+boolean end;
 
 // boolean variable to essentially activate a debug mode where the player can fly around really fast and the followers can't die
 boolean testingMode = false;
@@ -35,6 +38,7 @@ void setup(){
   spi = loadImage("spiritSprite.png");
   guide = loadImage("spiritGuide.png");
   rock = loadImage("rock.png");
+  plat = loadImage("platform.png");
   
 }
 
@@ -50,9 +54,7 @@ void draw(){
   // display the background
   image(bg,0,0);
   // display all the platforms
-  for(int i = 0; i < platforms.length; i ++){
-    platforms[i].display();
-  }
+  drawPlatforms();
   // display all the enemies
   for(int i = 0; i < enemies.length; i ++){
     enemies[i].display();
@@ -196,6 +198,9 @@ boolean haveIFallen(float x_, float y_, float coyote){
 }
 
 void drawPlatforms(){
+  for(int i = 0; i < platforms.length; i ++){
+    platforms[i].display();
+  }
 }
 
 void createEnemies(){
