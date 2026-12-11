@@ -13,8 +13,8 @@ void setup(){
   size(400,400);
   player = new Player(350,1550);
   createPlatforms();
-  for(int i = 0; i < 1; i ++){
-    spirits.add(new Follower(350,1600));
+  for(int i = 0; i < 5; i ++){
+    spirits.add(new Follower(350+random(-15,15),1600+random(-15,15)));
   }
 }
 

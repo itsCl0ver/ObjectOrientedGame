@@ -6,7 +6,7 @@ class Player{
   
   float maxAcc = 0.2;
   float accRate = 0.1;
-  float AccDecay = 0.75;
+  float accDecay = 0.75;
   float velDecay = 0.95;
   
   Player(float x_, float y_){
@@ -39,7 +39,7 @@ class Player{
     }
     acc.x = constrain(acc.x,-maxAcc,maxAcc);
     acc.y = constrain(acc.y,-maxAcc,maxAcc);
-    acc.mult(AccDecay);
+    acc.mult(accDecay);
     vel.mult(velDecay);
     
     vel.add(acc);
